@@ -1,0 +1,67 @@
+name: gh-pages
+
+
+on:
+  push:
+    branches: [ public ]
+  pull_request:
+    branches: [ public ]
+  workflow_dispatch: # or manual
+
+
+permissions:
+  contents : read
+  pages    : write
+  id-token : write
+
+
+concurrency:
+  group              : ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress : true
+
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    -
+      name : Checkout
+      uses : actions/checkout@v7
+    -
+      name : Install node 22
+      uses : actions/setup-node@v7
+      with :
+        node-version : 22
+        cache        : 'npm'
+    -
+      name : Install node_modules
+      run  : npm ci
+    -
+      name : Build static files
+      run  : npm run build
+    -
+      name : Build artifacts
+      run  : |
+        tar -cvf ./artifact.tar audio out src *.html
+    -
+      name : Upload artifacts
+      uses : actions/upload-artifact@v7
+      with :
+        name              : github-pages
+        path              : artifact.tar
+        if-no-files-found : error
+
+  deploy:
+    needs:
+    - build
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request' }}
+    environment:
+      name : github-pages
+      url  : ${{ steps.deployment.outputs.page_url }}
+    steps:
+    -
+      name : Deploy artifacts to github pages
+      uses : actions/deploy-pages@v5
+      id   : deployment
