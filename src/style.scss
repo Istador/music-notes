@@ -1,0 +1,217 @@
+@use 'sass:list';
+@use 'sass:math';
+@use 'sass:color';
+@use 'sass:string';
+
+.music {
+  .row, &.row {
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    align-content: stretch;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    overflow: visible;
+    padding-top: calc(0.5em + 4px);
+  }
+
+  .col {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 4px;
+    margin: 4px 0;
+    flex: 1 1 0;
+    justify-content: space-between;
+
+    height: 14em;
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,0) calc(3em - 1px),
+      rgba(0,0,0,1) calc(3em),
+      rgba(0,0,0,0) calc(3em),
+
+      rgba(0,0,0,0) calc(5em - 1px),
+      rgba(0,0,0,1) calc(5em),
+      rgba(0,0,0,0) calc(5em),
+
+      rgba(0,0,0,0) calc(7em - 1px),
+      rgba(0,0,0,1) calc(7em),
+      rgba(0,0,0,0) calc(7em),
+
+      rgba(0,0,0,0) calc(9em - 1px),
+      rgba(0,0,0,1) calc(9em),
+      rgba(0,0,0,0) calc(9em),
+
+      rgba(0,0,0,0) calc(11em - 1px),
+      rgba(0,0,0,1) calc(11em),
+      rgba(0,0,0,0) calc(11em)
+    ) no-repeat;
+
+    &:not(:first-of-type)::before {
+      position: relative;
+      content: '';
+      display: block;
+      width: 1px;
+      height: 8em;
+      background-color: black;
+      position: abolute;
+    }
+  }
+}
+
+/** Notes **/
+.music {
+  /** Verical differences based on the note **/
+  .C2      { margin-bottom: -12em; }
+  .D2      { margin-bottom: -10em; }
+  .E2      { margin-bottom:  -8em; }
+  .F2      { margin-bottom:  -6em; }
+  .G2      { margin-bottom:  -4em; }
+  .A2      { margin-bottom:  -2em; }
+  .B2, .H2 { margin-top:      0em; }
+  .C3      { margin-top:     -2em; }
+  .D3      { margin-top:     -4em; }
+  .E3      { margin-top:     -6em; }
+  .F3      { margin-top:     -8em; }
+  .G3      { margin-top:    -10em; }
+  .A3      { margin-top:    -12em; }
+  .B3, .H3 { margin-top:    -14em; }
+
+  /** Notes above/below the raster need an extra line **/
+  .C2, .A3, .B3, .H3 { &::before {
+    position: absolute;
+    width: calc(100% + 20px);
+    height: 1.5em;
+    content: '';
+    border: 2px solid transparent;
+    left: -12px;
+    z-index: -1;
+  }}
+  .C2, .A3 { &::before { /* low notes below */
+    top: -2px;
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,0) calc(50% - 1px),
+      rgba(0,0,0,1) calc(50%),
+      rgba(0,0,0,0) calc(50%)
+    ) no-repeat;
+  }}
+  .B3, .H3 { &::before { /** hight notes above */
+    top: 2px;
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,0) calc(100% - 1px),
+      rgba(0,0,0,1) calc(100%)
+    ) no-repeat;
+  }}
+
+  .col > b {
+    position: relative;
+    display: inline-block;
+    text-align: center;
+    border: 2px solid black;
+    min-width: 1.5em;
+    height: 1.5em;
+    border-radius: 1.5em;
+
+    &.highlight { border-color: red; }
+
+    > sub {
+      position: absolute;
+      bottom: -1.4em;
+      left: 0;
+      right: 0;
+      margin-left: 2px;
+      font-weight: normal;
+      color: black;
+      &.red { color: red; }
+    }
+  }
+}
+
+@function betw($a, $b) {
+  @return math.div(math.div(1, $a) + math.div(1, $b), 2);
+}
+$betw01and02: betw( 1,  2);
+$betw02and04: betw( 2,  4);
+$betw04and08: betw( 4,  8);
+$betw08and16: betw( 8, 16);
+$betw16and32: betw(16, 32);
+$betw32and64: betw(32, 64);
+
+@function flag($n, $end: "") {
+  @if ($n <= 1) {
+    @return string.unquote(
+      "linear-gradient(180deg, "
+      + "rgba(0,0,0,1) " + (4 * $n) + "px, "
+      + "rgba(0,0,0,0) " + (4 * $n) + "px"
+      + $end
+      + ") no-repeat"
+    );
+  }
+  @return flag(
+    $n - 1,
+      ", rgba(0,0,0,0) " + (0 + 8 * ($n - 1)) + "px"
+    + ", rgba(0,0,0,1) " + (0 + 8 * ($n - 1)) + "px"
+    + ", rgba(0,0,0,1) " + (4 + 8 * ($n - 1)) + "px"
+    + ", rgba(0,0,0,0) " + (4 + 8 * ($n - 1)) + "px"
+    + $end
+  );
+}
+
+/** timing differences **/
+.music {
+  .col >b {
+    $times: 1, 2, 4, 8, 16, 32, 64;
+    @each $time in $times {
+      @for $t from 1 through $time {
+        $factor: math.div($t, $time);
+
+        /* full and half notes are filled white, smaller notes black */
+        $fill: if(sass($betw02and04 <= $factor): white; else: black);
+
+        /* proportionally how much width the note head or pause should occupy relative to other notes */
+        $width: $t * math.div(list.nth($times, -1), $time);
+
+        /* pauses */
+        &.p-#{$t}-#{$time} {
+          flex: $width 1 0px; /* can shrink */
+          border-color: transparent;
+          min-width: 0px !important;
+        }
+        /* notes */
+        &.t-#{$t}-#{$time} {
+          flex: $width 0 0px; /* can't shrink */
+          background-color: $fill;
+          color: color.invert($fill);
+
+          /* add a stem to the notes head */
+          @if ($factor < $betw01and02) { &::after { /* 1/2 notes or lower */
+            position: absolute;
+            display: block;
+            content: '';
+            width: 1em;
+            background: transparent;
+            height: 3em;
+            top: calc(0.75em - 3em);
+            right: -2px;
+            z-index: -1;
+            border-right: 4px solid black;
+            /* add flags to the stem for smaller durations */
+            @if ($betw08and16 <= $factor and $factor < $betw04and08) { background: flag(1); } /*  1/8 notes */
+            @if ($betw16and32 <= $factor and $factor < $betw08and16) { background: flag(2); } /* 1/16 notes */
+            @if ($betw32and64 <= $factor and $factor < $betw16and32) { background: flag(3); } /* 1/32 notes */
+            @if (                            $factor < $betw32and64) { background: flag(4); } /* 1/64 notes */
+          }}
+        }
+      }
+    }
+  }
+
+  /* note too high, flip stem down */
+  .B2, .H2, .C3, .D3, .E3, .F3, .G3, .A3, .B3, .H3 { &::after {
+    transform: scale(-1, -1) translate(0, -3em);
+    left: -2px;
+  }}
+}

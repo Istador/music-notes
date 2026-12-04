@@ -1,0 +1,13 @@
+{
+  "name": "music-notes",
+  "version": "1.0.0",
+  "author": "RCL",
+  "dependencies": {
+    "sass": "^1.108.2"
+  },
+  "scripts": {
+    "sass": "sass src/style.scss:out/style.css --style compressed",
+    "watch": "sass --watch src/style.scss:out/style.css --style compressed",
+    "build": "npm run sass"
+  }
+}
