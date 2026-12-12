@@ -43,7 +43,7 @@ jobs:
     -
       name : Build artifacts
       run  : |
-        tar -cvf ./artifact.tar audio out src *.html
+        tar  -cvf  ./artifact.tar  audio  out  *.html
     -
       name : Upload artifacts
       uses : actions/upload-artifact@v7

@@ -3,6 +3,10 @@
 @use 'sass:color';
 @use 'sass:string';
 
+h4 > * { margin: 0 0 0 10px; }
+
+$gridColor: rgba(0,0,0,0.25);
+
 .music {
   .row, &.row {
     width: 100%;
@@ -27,25 +31,30 @@
     height: 14em;
     background: linear-gradient(
       180deg,
-      rgba(0,0,0,0) calc(3em - 1px),
-      rgba(0,0,0,1) calc(3em),
-      rgba(0,0,0,0) calc(3em),
+      transparent calc(3em - 1px),
+      $gridColor  calc(3em - 1px),
+      $gridColor  3em,
+      transparent 3em,
 
-      rgba(0,0,0,0) calc(5em - 1px),
-      rgba(0,0,0,1) calc(5em),
-      rgba(0,0,0,0) calc(5em),
+      transparent calc(5em - 1px),
+      $gridColor  calc(5em - 1px),
+      $gridColor  5em,
+      transparent 5em,
 
-      rgba(0,0,0,0) calc(7em - 1px),
-      rgba(0,0,0,1) calc(7em),
-      rgba(0,0,0,0) calc(7em),
+      transparent calc(7em - 1px),
+      $gridColor  calc(7em - 1px),
+      $gridColor  7em,
+      transparent 7em,
 
-      rgba(0,0,0,0) calc(9em - 1px),
-      rgba(0,0,0,1) calc(9em),
-      rgba(0,0,0,0) calc(9em),
+      transparent calc(9em - 1px),
+      $gridColor  calc(9em - 1px),
+      $gridColor  9em,
+      transparent 9em,
 
-      rgba(0,0,0,0) calc(11em - 1px),
-      rgba(0,0,0,1) calc(11em),
-      rgba(0,0,0,0) calc(11em)
+      transparent calc(11em - 1px),
+      $gridColor  calc(11em - 1px),
+      $gridColor  11em,
+      transparent 11em
     ) no-repeat;
 
     &:not(:first-of-type)::before {
@@ -54,7 +63,7 @@
       display: block;
       width: 1px;
       height: 8em;
-      background-color: black;
+      background-color: $gridColor;
       position: abolute;
     }
   }
@@ -92,17 +101,17 @@
     top: -2px;
     background: linear-gradient(
       180deg,
-      rgba(0,0,0,0) calc(50% - 1px),
-      rgba(0,0,0,1) calc(50%),
-      rgba(0,0,0,0) calc(50%)
+      transparent calc(50% - 1px),
+      $gridColor  50%,
+      transparent 50%
     ) no-repeat;
   }}
   .B3, .H3 { &::before { /** hight notes above */
     top: 2px;
     background: linear-gradient(
       180deg,
-      rgba(0,0,0,0) calc(100% - 1px),
-      rgba(0,0,0,1) calc(100%)
+      transparent calc(100% - 1px),
+      $gridColor  100%
     ) no-repeat;
   }}
 
@@ -126,6 +135,9 @@
       font-weight: normal;
       color: black;
       &.red { color: red; }
+      &:nth-of-type(2) {
+        top: -1.6em;
+      }
     }
   }
 }
@@ -144,18 +156,18 @@ $betw32and64: betw(32, 64);
   @if ($n <= 1) {
     @return string.unquote(
       "linear-gradient(180deg, "
-      + "rgba(0,0,0,1) " + (4 * $n) + "px, "
-      + "rgba(0,0,0,0) " + (4 * $n) + "px"
+      + "black "       + (4 * $n) + "px, "
+      + "transparent " + (4 * $n) + "px"
       + $end
       + ") no-repeat"
     );
   }
   @return flag(
     $n - 1,
-      ", rgba(0,0,0,0) " + (0 + 8 * ($n - 1)) + "px"
-    + ", rgba(0,0,0,1) " + (0 + 8 * ($n - 1)) + "px"
-    + ", rgba(0,0,0,1) " + (4 + 8 * ($n - 1)) + "px"
-    + ", rgba(0,0,0,0) " + (4 + 8 * ($n - 1)) + "px"
+      ", transparent " + (0 + 8 * ($n - 1)) + "px"
+    + ", black "       + (0 + 8 * ($n - 1)) + "px"
+    + ", black "       + (4 + 8 * ($n - 1)) + "px"
+    + ", transparent " + (4 + 8 * ($n - 1)) + "px"
     + $end
   );
 }

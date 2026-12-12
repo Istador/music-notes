@@ -2,20 +2,12 @@
 <head>
   <title>Scale example</title>
   <link rel="stylesheet" href="./out/style.css">
-  <script type="text/javascript" src="./src/app.js">
+  <script type="module" defer>
+    import { Notes } from './out/app.js'
+    import { Scale } from './out/songs/simple.js'
+    Notes.add(Scale)
   </script>
 </head>
 <body>
-
-<h4>Scale</h4>
-<script>Notes.add([
-  [[
-   ['C','1/4'], ['D','1/4'], ['E','1/4'], ['F','1/4'], ['G','1/4'], ['A','1/8'], ['H','1/8'],
-   ['c','1/8'], ['d','1/8'], ['e','1/8'], ['f','1/8'], ['g','1/8'], ['a','1/8'], ['h','1/8'], ['a','1/8'], ['g','1/8'], ['f','1/8'], ['e','1/8'], ['d','1/8'], ['c','1/8'],
-   ['H','1/8'], ['A','1/16'], ['G','1/16'], ['F','1/16'], ['E','1/32'], ['D','1/32'], ['C','1/64'],
-  ]],
-])</script>
-<hr/>
-
 </body>
 </html>
