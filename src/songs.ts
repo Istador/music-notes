@@ -10,13 +10,15 @@ export interface Song {
   rows     : SongRows
 }
 
-import Simple       from './songs/simple.ts'
 import Intermediate from './songs/intermediate.ts'
+import Simple       from './songs/simple.ts'
+import XMas         from './songs/xmas.ts'
 import Zelda        from './songs/zelda.ts'
 
 export const Songs = {
-  ...Simple,
   ...Intermediate,
+  ...Simple,
+  ...XMas,
   ...Zelda,
 }
 
