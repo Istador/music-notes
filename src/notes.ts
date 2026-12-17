@@ -1,6 +1,6 @@
 export type Note = (
-    'C' | 'C#' | 'Db' | 'D' | 'D#' | 'Eb' | 'E' | 'F' | 'F#' | 'Gb' | 'G' | 'G#' | 'Ab' | 'A' | 'A#' | 'Bb' | 'B' | 'Hb' | 'H'
-  | 'c' | 'c#' | 'db' | 'd' | 'd#' | 'eb' | 'e' | 'f' | 'f#' | 'gb' | 'g' | 'G#' | 'ab' | 'a' | 'a#' | 'bb' | 'b' | 'hb' | 'h'
+    'C' | 'C♯' | 'D♭' | 'D' | 'D♯' | 'E♭' | 'E' | 'F' | 'F♯' | 'G♭' | 'G' | 'G♯' | 'A♭' | 'A' | 'A♯' | 'B♭' | 'B' | 'H♭' | 'H'
+  | 'c' | 'c♯' | 'd♭' | 'd' | 'd♯' | 'e♭' | 'e' | 'f' | 'f♯' | 'g♭' | 'g' | 'G♯' | 'a♭' | 'a' | 'a♯' | 'b♭' | 'b' | 'h♭' | 'h'
 )
 
 export type NoteID = number
@@ -24,10 +24,10 @@ const NoteIDs: { [id: string]: NoteID } = {
 
 export const noteId = (note: string): NoteID | undefined => NoteIDs[note.charAt(0)]
 
-export const isNote = (note: string): boolean => note.match(/^[a-h]#?$/i) !== null
+export const isNote = (note: string): boolean => note.match(/^[a-h][♯♭]?$/ui) !== null
 
 import { isUpper } from './utils.ts'
-export const noteClass = (note: string): string => note.toUpperCase()[0] + (isUpper(note) ? '2' : '3')
+export const noteClass = (note: string): string => note.toUpperCase()[0] + (isUpper(note[0]) ? '2' : '3')
 
 export type BaseFrequency = ('1/1' | '1/2' | '1/4' | '1/8' | '1/16' | '1/32' | '1/64')
 
