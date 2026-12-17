@@ -27,7 +27,7 @@ export const noteId = (note: string): NoteID | undefined => NoteIDs[note.charAt(
 export const isNote = (note: string): boolean => note.match(/^[a-h][♯♭]?$/ui) !== null
 
 import { isUpper } from './utils.ts'
-export const noteClass = (note: string): string => note.toUpperCase()[0] + (isUpper(note[0]) ? '2' : '3')
+export const noteClass = (note: string): string => note.toUpperCase()[0] + (note[0] !== undefined && isUpper(note[0]) ? '2' : '3')
 
 export type BaseFrequency = ('1/1' | '1/2' | '1/4' | '1/8' | '1/16' | '1/32' | '1/64')
 
