@@ -11,6 +11,35 @@ export const Scale : Song = {
   ],
 }
 
+export const Lengths : Song = {
+  title: 'Varying Note Lengths',
+  rows: [
+    [
+      [ ['G','1/1','1/1'] ],
+      [ ['G','3/4','3/4'], ['p','1/4'] ],
+      [ ['G','1/2','1/2'], ['p','1/2'] ],
+    ],
+    [
+      [
+        ['G','3/8','3/8'],   ['p','1/8'],
+        ['G','1/4','1/4'],   ['p','1/4'],
+      ],
+      [
+        ['G','3/16','3/16'], ['p','5/16'],
+        ['G', '1/8', '1/8'], ['p','3/8'],
+      ],
+    ],
+    [
+      [
+        ['G','3/32','3/32'], ['p','5/32'],
+        ['G','1/16','1/16'], ['p','3/16'],
+        ['G','3/64','3/64'], ['p','13/64'],
+        ['G','1/32','1/32'], ['p','7/32'],
+      ],
+    ],
+  ],
+}
+
 export const AlleMeineEntchen : Song = {
   title: 'Alle meine Entchen',
   sources: [
@@ -48,7 +77,6 @@ export const HappyBirthday : Song = {
 }
 
 export const Simple = {
-  Scale,
   AlleMeineEntchen,
   HappyBirthday,
 }

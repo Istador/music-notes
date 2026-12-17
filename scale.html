@@ -4,8 +4,9 @@
   <link rel="stylesheet" href="./out/style.css">
   <script type="module" defer>
     import { Notes } from './out/app.js'
-    import { Scale } from './out/songs/simple.js'
+    import { Scale, Lengths } from './out/songs/simple.js'
     Notes.add(Scale)
+    Notes.add(Lengths, {lyrics: true, sub: undefined})
   </script>
 </head>
 <body>

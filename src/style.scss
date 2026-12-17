@@ -152,11 +152,12 @@ $betw08and16: betw( 8, 16);
 $betw16and32: betw(16, 32);
 $betw32and64: betw(32, 64);
 
-@function flag($n, $end: "") {
+@function flag($n, $grey: 0, $end: "") {
+  $black: if($grey == $n,"#ccc ","black ");
   @if ($n <= 1) {
     @return string.unquote(
       "linear-gradient(180deg, "
-      + "black "       + (4 * $n) + "px, "
+      + $black         + (4 * $n) + "px, "
       + "transparent " + (4 * $n) + "px"
       + $end
       + ") no-repeat"
@@ -164,10 +165,12 @@ $betw32and64: betw(32, 64);
   }
   @return flag(
     $n - 1,
-      ", transparent " + (0 + 8 * ($n - 1)) + "px"
-    + ", black "       + (0 + 8 * ($n - 1)) + "px"
-    + ", black "       + (4 + 8 * ($n - 1)) + "px"
-    + ", transparent " + (4 + 8 * ($n - 1)) + "px"
+    $grey,
+      ", "
+    + "transparent " + (0 + 8 * ($n - 1)) + "px, "
+    + $black         + (0 + 8 * ($n - 1)) + "px, "
+    + $black         + (4 + 8 * ($n - 1)) + "px, "
+    + "transparent " + (4 + 8 * ($n - 1)) + "px"
     + $end
   );
 }
@@ -179,9 +182,6 @@ $betw32and64: betw(32, 64);
     @each $time in $times {
       @for $t from 1 through $time {
         $factor: math.div($t, $time);
-
-        /* full and half notes are filled white, smaller notes black */
-        $fill: if(sass($betw02and04 <= $factor): white; else: black);
 
         /* proportionally how much width the note head or pause should occupy relative to other notes */
         $width: $t * math.div(list.nth($times, -1), $time);
@@ -195,26 +195,39 @@ $betw32and64: betw(32, 64);
         /* notes */
         &.t-#{$t}-#{$time} {
           flex: $width 0 0px; /* can't shrink */
-          background-color: $fill;
-          color: color.invert($fill);
+          @if ($factor == $betw02and04) { /* 3/8 note */
+            background: repeating-linear-gradient(-45deg, #ccc, #ccc 5px, white 5px, white 10px );
+            color: black;
+          } @else {
+            /* full notes (1/1) and half notes (1/2) are filled white, smaller notes are black */
+            $fill: if(sass($betw02and04 <= $factor): white; else: black);
+            background-color: $fill;
+            color: color.invert($fill);
+          }
 
           /* add a stem to the notes head */
-          @if ($factor < $betw01and02) { &::after { /* 1/2 notes or lower */
+          @if ($factor <= $betw01and02) { &::after { /* 1/2 notes or lower */
             position: absolute;
             display: block;
             content: '';
             width: 1em;
-            background: transparent;
             height: 3em;
             top: calc(0.75em - 3em);
             right: -2px;
             z-index: -1;
-            border-right: 4px solid black;
+            @if ($factor == $betw01and02) { border-right: 4px dotted black; } /* 3/4 note */
+            @else { border-right: 4px solid black; }
+
             /* add flags to the stem for smaller durations */
-            @if ($betw08and16 <= $factor and $factor < $betw04and08) { background: flag(1); } /*  1/8 notes */
-            @if ($betw16and32 <= $factor and $factor < $betw08and16) { background: flag(2); } /* 1/16 notes */
-            @if ($betw32and64 <= $factor and $factor < $betw16and32) { background: flag(3); } /* 1/32 notes */
-            @if (                            $factor < $betw32and64) { background: flag(4); } /* 1/64 notes */
+            @if ($betw04and08 < $factor                            ) { background: transparent; }
+            @if (                           $factor == $betw04and08) { background: flag(1,1);   } /* 3/ 16 note (24/128) */
+            @if ($betw08and16 < $factor and $factor <  $betw04and08) { background: flag(1,0);   } /* 1/  8 note (16/128) */
+            @if (                           $factor == $betw08and16) { background: flag(2,2);   } /* 3/ 32 note (12/128) */
+            @if ($betw16and32 < $factor and $factor <  $betw08and16) { background: flag(2,0);   } /* 1/ 16 note ( 8/128) */
+            @if (                           $factor == $betw16and32) { background: flag(3,3);   } /* 3/ 64 note ( 6/128) */
+            @if ($betw32and64 < $factor and $factor <  $betw16and32) { background: flag(3,0);   } /* 1/ 32 note ( 4/128) */
+            @if (                           $factor == $betw32and64) { background: flag(4,4);   } /* 3/128 note ( 3/128) */
+            @if (                           $factor <  $betw32and64) { background: flag(4,0);   } /* 1/ 64 note ( 2/128) */
           }}
         }
       }
