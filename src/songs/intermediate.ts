@@ -1,5 +1,26 @@
 import type { Song } from '../songs.ts'
 
+export const NeverGonnaGiveYouUp : Song = {
+  title: 'Never Gonna Give You Up',
+  sources: [
+    'https://musescore.com/user/12245811/scores/20899999'
+  ],
+  rows: [
+    [
+      [ ['E','1/16','Nev-'], ['F','1/16','er'], ['A♭','1/16','gon-'], ['F','1/16','na'], ['c', '3/16','give'], ['c', '3/16','you'], ['B♭','6/16','up,'  ] ],
+      [ ['E','1/16','Nev-'], ['F','1/16','er'], ['A♭','1/16','gon-'], ['F','1/16','na'], ['B♭','3/16','let' ], ['B♭','3/16','you'], ['A♭','6/16','down,'], /*['G','1/16',''], ['F','2/16','']*/ ],
+      [ ['E','1/16','Nev-'], ['F','1/16','er'], ['A♭','1/16','gon-'], ['F','1/16','na'], ['A♭','4/16','run'], ['B♭','2/16','a-'], ['G','6/16','round,'], /*['F','1/16','']*/ ],
+      [ ['E','2/16','and'],  ['E','2/16','de-'], ['B♭','4/16','sert'], ['A♭','8/16','you.'] ],
+    ],
+    [
+      [ ['E','1/16','Nev-'], ['F','1/16','er'], ['A♭','1/16','gon-'], ['F','1/16','na'], ['c', '3/16','make'], ['c', '3/16','you'], ['B♭','6/16','cry,'] ],
+      [ ['E','1/16','Nev-'], ['F','1/16','er'], ['A♭','1/16','gon-'], ['F','1/16','na'], ['e♭','4/16','say'], ['G','2/16','good-'], ['A♭','6/16','bye,'], /*['G','1/16',''], ['F','2/16',''],*/ ],
+      [ ['E','1/16','Nev-'], ['F','1/16','er'], ['A♭','1/16','gon-'], ['F','1/16','na'], ['A♭','4/16','tell'], ['B♭','2/16','a'], ['G','6/16','lie,'], /*['F','1/16',''], ['E','2/16','']*/ ],
+      [ ['E','2/16','and'], ['B♭','4/16','hurt'], ['A♭','8/16','you.'], ['p','2/16'] ],
+    ],
+  ],
+}
+
 export const OdeAnDieFreude : Song = {
   title: 'Ode an die Freude (Ode to Joy)',
   sources: [
@@ -34,6 +55,7 @@ export const OdeAnDieFreude : Song = {
 }
 
 export const Intermediate = {
+  NeverGonnaGiveYouUp,
   OdeAnDieFreude,
 }
 export default Intermediate
