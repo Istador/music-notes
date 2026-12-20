@@ -57,6 +57,30 @@ export const JingleBells : Song = {
   ],
 }
 
+export const LastChristmas : Song = {
+  title: 'Last Christmas',
+  sources: [
+    'https://musescore.com/user/18585266/scores/6493468',
+  ],
+  rows: [
+    [
+      [ ['e','3/8','Last'], ['e','2/8','Christ-'], ['d', '2/8','mas' ], ['A','1/8','I'      ] ],
+      [ ['e','1/8','gave'], ['e','1/8','you'    ], ['f♯','1/8','my'  ], ['d','3/8','Hearth.'], ['p','2/8'] ],
+      [ ['B','1/8','But' ], ['B','1/8','the'    ], ['e', '1/8','ver-'], ['e','1/8','y'      ], ['f♯','2/8','next'], ['d','2/8','day'] ],
+    ],
+    [
+      [ ['B','1/8','you'], ['c♯','1/8','gave'], ['d','1/8','it'  ], ['c♯','1/8','a-'  ], ['B','3/8','way'   ], ['p','1/8'] ],
+      [ ['p','1/8'],       ['f♯','3/8','This'], ['e','3/8','year'], ['p','1/8'] ],
+      [ ['B','1/8','to'],  ['f♯','1/8','save'], ['g','1/8','me'  ], ['f♯','1/8','from'], ['e','3/8','tears,'], ['p','1/8'] ],
+    ],
+    [
+      [ ['B', '1/8','I'    ], ['c♯','1/8','gave'], ['d','1/8','it'], ['c♯','1/8','to'], ['c♯','2/8','some-'], ['d','2/8','one'] ],
+      [ ['c♯','2/8','spec-'], ['A', '3/8','ial' ], ['p','3/8'] ],
+      []
+    ],
+  ],
+}
+
 export const OTannenbaum : Song = {
   title: 'O Tannenbaum',
   sources: [
@@ -114,6 +138,7 @@ export const StilleNacht : Song = {
 
 export const XMas = {
   JingleBells,
+  LastChristmas,
   OTannenbaum,
   StilleNacht,
 }
