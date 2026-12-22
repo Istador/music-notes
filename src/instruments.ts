@@ -1,10 +1,10 @@
-import type { Frequency } from './notes.ts'
+import type { Duration } from './notes.ts'
 
 export interface Instrument {
   name         : string
   manufacturer : string
   path         : string
-  frequencies  : Frequency[]
+  durations    : Duration[]
   notes        : { min: number, max: number }
 }
 

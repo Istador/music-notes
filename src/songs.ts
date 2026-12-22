@@ -1,6 +1,6 @@
-import type { Note, Frequency } from './notes.ts'
+import type { Note, Duration } from './notes.ts'
 
-type SongCol  = [Note | 'p', Frequency, string?]
+type SongCol  = [Note | 'p', Duration, string?]
 type SongCols = SongCol[]
 type SongRow  = SongCols[]
 type SongRows = SongRow[]

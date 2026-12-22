@@ -29,9 +29,9 @@ export const isNote = (note: string): boolean => note.match(/^[a-h][♯♭]?$/ui
 import { isUpper } from './utils.ts'
 export const noteClass = (note: string): string => note.toUpperCase()[0] + (note[0] !== undefined && isUpper(note[0]) ? '2' : '3')
 
-export type BaseFrequency = ('1/1' | '1/2' | '1/4' | '1/8' | '1/16' | '1/32' | '1/64')
+export type BaseDuration = ('1/1' | '1/2' | '1/4' | '1/8' | '1/16' | '1/32' | '1/64')
 
-export type Frequency = (
+export type Duration = (
     '1/1'
   | '1/2' | '2/2'
   | '1/4' | '2/4' | '3/4' | '4/4'
@@ -52,23 +52,23 @@ export type Frequency = (
 )
 
 import type { Instrument } from './instruments.ts'
-export function nextFrequency(freq: Frequency, instrument: Instrument | undefined = undefined): Frequency {
+export function nextDuration(dur: Duration, instrument: Instrument | undefined = undefined): Duration {
   return (
-    freq === '1/1' ? '1/1' :
-    freq === '1/2' ? '1/2' :
-    freq === '2/2' ? '1/1' :
-    freq === '1/4' ? '1/4' :
-    freq === '2/4' ? '1/2' :
-    freq === '3/4' ? '1/1' :
-    freq === '4/4' ? '1/1' :
-    freq === '1/8' ? '1/8' :
-    freq === '2/8' ? '1/4' :
-    freq === '3/8' ? '1/4' :
-    freq === '4/8' ? '1/2' :
-    freq === '5/8' ? '1/2' :
-    freq === '6/8' ? '1/1' :
-    freq === '7/8' ? '1/1' :
-    freq === '8/8' ? '1/1' :
+    dur === '1/1' ? '1/1' :
+      dur === '1/2' ? '1/2' :
+      dur === '2/2' ? '1/1' :
+        dur === '1/4' ? '1/4' :
+        dur === '2/4' ? '1/2' :
+        dur === '3/4' ? '1/1' :
+        dur === '4/4' ? '1/1' :
+          dur === '1/8' ? '1/8' :
+          dur === '2/8' ? '1/4' :
+          dur === '3/8' ? '1/4' :
+          dur === '4/8' ? '1/2' :
+          dur === '5/8' ? '1/2' :
+          dur === '6/8' ? '1/1' :
+          dur === '7/8' ? '1/1' :
+          dur === '8/8' ? '1/1' :
     '1/8'
-  ) // TODO: not hardcode, but derive available frequencies from the instrument
+  ) // TODO: not hardcode, but derive available durations from the instrument
 }

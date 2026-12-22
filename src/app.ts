@@ -2,8 +2,8 @@ import { el } from './utils.ts'
 
 import type { Song } from './songs.ts'
 
-import type { Note, NoteID, Frequency } from './notes.ts'
-import { isNote, noteId, noteClass, nextFrequency } from './notes.ts'
+import type { Note, NoteID, Duration } from './notes.ts'
+import { isNote, noteId, noteClass, nextDuration } from './notes.ts'
 
 import type { Instrument } from './instruments.ts'
 import { Instruments } from './instruments.ts'
@@ -12,18 +12,18 @@ import type { Config } from './config.ts'
 import { defaultSettings, getSettings, isType } from './config.ts'
 
 const loadInstrument = (i: Instrument) => {
-  const out: { [id in Frequency]?: { [id: NoteID]: HTMLAudioElement } } = {}
+  const out: { [id in Duration]?: { [id: NoteID]: HTMLAudioElement } } = {}
   defaultSettings.min = i.notes.min
   defaultSettings.max = i.notes.max
   // TODO: changing the defaultSettings here is unclean
-  for (const freq of i.frequencies) {
-    const timeStr = freq.replace('/', '-')
+  for (const dur of i.durations) {
+    const timeStr = dur.replace('/', '-')
     const noteMap: { [id: NoteID]: HTMLAudioElement } = {}
     for (let note = i.notes.min; note <= i.notes.max; note++) {
       const noteStr = note.toString().padStart(2, '0')
       noteMap[note] = new Audio(`audio/${i.path}/${timeStr}-${noteStr}.mp3`)
     }
-    out[freq] = noteMap
+    out[dur] = noteMap
   }
   return out
 }
@@ -78,13 +78,13 @@ const createHtml = (song: Song, config: Partial<Config> = {}) => {
 
 const play = (song: Song, config: Partial<Config> = {}, then: () => void = () => {}, notes: HTMLElement[]|null = null) => {
   const settings = getSettings(config)
-  const list : Array<[NoteID | 'pause', Frequency]> = []
+  const list : Array<[NoteID | 'pause', Duration]> = []
   for (const row of song.rows) {
     for (const col of row) {
       for (const [ note, time ] of col) {
         if (isNote(note)) {
           const id = noteId(note)! + settings.mod
-          list.push([ id, nextFrequency(time) ])
+          list.push([ id, nextDuration(time) ])
         } else {
           list.push([ 'pause', time ])
         }
