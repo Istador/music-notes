@@ -69,6 +69,22 @@ export function nextDuration(dur: Duration, instrument: Instrument | undefined =
           dur === '6/8' ? '1/1' :
           dur === '7/8' ? '1/1' :
           dur === '8/8' ? '1/1' :
+            dur === '1/16' ? '1/8' :
+            dur === '2/16' ? '1/8' :
+            dur === '3/16' ? '1/8' :
+            dur === '4/16' ? '1/4' :
+            dur === '5/16' ? '1/4' :
+            dur === '6/16' ? '1/4' :
+            dur === '7/16' ? '1/2' :
+            dur === '8/16' ? '1/2' :
+            dur === '9/16' ? '1/2' :
+            dur === '10/16' ? '1/2' :
+            dur === '11/16' ? '1/2' :
+            dur === '12/16' ? '1/2' :
+            dur === '13/16' ? '1/1' :
+            dur === '14/16' ? '1/1' :
+            dur === '15/16' ? '1/1' :
+            dur === '16/16' ? '1/1' :
     '1/8'
   ) // TODO: not hardcode, but derive available durations from the instrument
 }
